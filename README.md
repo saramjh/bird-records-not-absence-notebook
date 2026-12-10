@@ -24,7 +24,10 @@ From the repository root:
 ```sh
 python -m unittest discover -p 'test_*.py'
 python research/doi_nsmk_2024/test_doi_nsmk_notebook_local.py
+python research/doi_nsmk_2024/verify_canonical_notebook_local.py
 ```
+
+The third command executes the canonical root `notebook.ipynb` in a temporary directory, checks all four code cells and the generated SVG, and leaves the checked-in files unchanged. It passed on Windows Python 3.13.1 on 10 December 2026; it does not establish that the Python 3.11 Binder image builds or that the notebook is ready for editorial review.
 
 Run all code cells in `notebook.ipynb` on Binder and inspect the generated aggregate grid image before requesting Editor-in-Chief review. Offline tests **do not** establish that the latest branch was run on Binder or that the EDS Book publication build passed.
 
