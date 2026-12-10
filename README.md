@@ -1,57 +1,48 @@
-# When a bird map looks empty
+# When a bird map looks empty: DOI-backed evidence exercise
 
-A preparation-stage Python notebook for Environmental Data Science Book idea [#14](https://github.com/eds-book/notebooks-ideas/issues/14), created from the [official Python template](https://github.com/eds-book/template_python).
+**Author:** Jihun Oh · [EDS Book idea #14](https://github.com/eds-book/notebooks-ideas/issues/14) · [author-owned preparation PR #1](https://github.com/saramjh/bird-records-not-absence-notebook/pull/1)
 
-**Author:** Jihun Oh. The question arose while developing [KoreAves](https://koreaves.com); KoreAves is a disclosed optional case study, NOT this notebook's original data provider. No EDS Book peer review or publication is claimed.
+**Status:** Author preparation draft. This repository is **not** an accepted, peer-reviewed or published EDS Book notebook. No use in classrooms or learner outcomes is claimed.
 
-The notebook screens CC0-licensed records from a **bounded first page** of the live GBIF occurrence API, distinguishes missing coordinate uncertainty from zero uncertainty, compares 10 km and 50 km analyst-defined projected grids, and explains why record counts and blank cells do NOT establish bird abundance or absence.
+## Run the canonical exercise
 
-This page of the live API is non-random, not versioned and may change. It is **not a completed data product**. Before review, replace it with a [DOI-versioned GBIF occurrence download](https://www.gbif.org/citation-guidelines), audit dataset publisher credits and licence, and test the final notebook through Binder. No third-party photos or sound recordings are distributed. Fine-scale occurrence coordinates are not stored in the repository.
+Open `notebook.ipynb` from this repository's root directory on JupyterLab/Binder. Its four Python code cells use a versioned, citable GBIF occurrence **download** and only the **derived, aggregate-only** input included in this repository. The live GBIF first-page API is not queried by the notebook.
 
-## Run
+- **Download DOI:** [10.15468/dl.u7tcq5](https://doi.org/10.15468/dl.u7tcq5), National Science Museum of Korea dataset [10.15468/ya2fjz](https://doi.org/10.15468/ya2fjz).
+- **Original DwC-A ZIP:** 3,359 occurrence rows, SHA-256 `9ed28c2cfb96d83a0f0bdcba90598474efc1f34f675619c049da308ffce8c098`. The original ZIP is **not** redistributed here.
+- **GBIF download retention (verified 10 December 2026):** The [original GBIF download metadata](https://api.gbif.org/v1/occurrence/download/0015299-260903145123482) confirms the DOI, 3,359 source records and a scheduled `eraseAfter` of **2027-03-13T02:02:56.647Z** (11:02 KST). This provider retention timestamp does **not** establish that the ZIP has already expired or will certainly be deleted then. The DOI and metadata remain a citation, but the original ZIP may not stay downloadable indefinitely. The checked-in aggregate supports running this teaching notebook without that ZIP; it does **not** preserve a complete raw-data reprocessing path. Longer-term preservation or re-download would require an appropriate original-source route, source integrity checks and record-level rights/privacy review. Do not substitute a current mutable GBIF search result for this fixed DOI.
+- **2024 teaching selection:** 3,207 human-observation rows with source geospatial flags and present status. GBIF's interpreted class is `Aves` for 3,199 of them; eight lack interpreted class, scientific name and rank, although their verbatim source names are present. The illustrative grid retains all 3,207 records, so it is **not a taxonomically verified bird-only subset**. The original archive's occurrence licences were checked as CC0. No photos, audio, observation IDs, observer names or fine coordinates are redistributed.
+- **Important limitation:** All 3,207 records lack reported coordinate-uncertainty values. Missing is **unknown**, not zero. Neither 10 km nor 50 km aggregation certifies location precision.
+- **Illustrative visual result:** 206 occupied 10 km grid cells versus 49 occupied 50 km cells. Both describe **record coverage**, not actual bird abundance, a current range, confirmed field locality or observed absence.
 
-Use the template's environment.yml with conda/mamba, open notebook.ipynb, and run all cells offline using the bundled derived grid snapshot (LIVE_GBIF = False). Non-network tests: python -m unittest discover -p 'test_*.py'.
+The aggregated and SHA-pinned input is `research/doi_nsmk_2024/verified_unknown_precision_grid_candidate.json`. The reproducible source checks and original research prototype remain in `research/doi_nsmk_2024/`; the root `notebook.ipynb` is the canonical preparation draft. Earlier non-random first-page evidence and historical Binder claims can be inspected in the repository's prior commits, rather than reinterpreted as part of this DOI cohort.
 
-Only the `preparation` branch carries this candidate notebook. The template workflow was restored to its upstream version at [`0ed35d9`](https://github.com/saramjh/bird-records-not-absence-notebook/commit/0ed35d9732fdf69ad5bdd7fe098ac4f0f97464cd), but that is **historical**, not the current workflow state. On 27 October, [`73e93e1`](https://github.com/saramjh/bird-records-not-absence-notebook/commit/73e93e1692cee657da1a46c2690c6bc228ba9257) added a separate owner-side pull-request test job. The inherited EDS Book build job remains gated to `eds-book` organization repositories.
+## Verification
 
-## Provenance, citation and initial local QA (26 October 2026)
-
-The GBIF query's first 100 individual-record CC0 occurrences contained 61 from [iNaturalist](https://doi.org/10.15468/ab3s5x) and 39 from [NSMK local biodiversity recordings](https://doi.org/10.15468/ya2fjz). The overall iNaturalist dataset licence is **CC BY-NC 4.0** while some individual records are CC0; photos and sounds must be licensed separately. These two DOIs identify the contributing **datasets**, not a stable GBIF occurrence **download** for the sampled query. No precise locations or imagery were added to this repository.
-
-The notebook executed all four code cells on isolated Windows Python 3.13 (numpy 2.1.3, matplotlib 3.9.4, pyproj 3.7.1, nbclient 0.10.2), screening 50 accepted records and creating the 10 km / 50 km grid comparison. At that point, the local check alone did **not** establish Binder or Python 3.11 conda parity; a separate successful 27 October live Binder run is documented below. All 50 accepted records originated from one source (iNaturalist), so the preview remains source-biased and non-random.
-
-The inherited EDS Book **reusable build job** intentionally **skips** non-`eds-book` repositories. A historical [GitHub Actions run #40365940396](https://github.com/saramjh/bird-records-not-absence-notebook/actions/runs/40365940396) separately passed 18 offline source and grid tests and executed all four notebook code cells on Ubuntu/Python 3.11. The initial extra jobs were removed and the template restored at commit `0ed35d9`; that was later superseded by a narrower author-side PR check. The owner's earlier [PR run #40482375730](https://github.com/saramjh/bird-records-not-absence-notebook/actions/runs/40482375730) tested five GBIF provenance/no-send cases. Following the 27 October source-selection drift guard and regression additions, the existing owner-side PR job was expanded to run **all 28 offline source, screening and grid tests**. In [run #40488442826](https://github.com/saramjh/bird-records-not-absence-notebook/actions/runs/40488442826), Ubuntu/Python 3.11 reported **28 tests passed**; the inherited EDS Book `test-build` job was **skipped**. The new tests reject changed query year, taxon metadata, source filters and page offset in the illustrative snapshot. This is an author-side source-integrity check, **not** a current notebook publication build, new live Binder run, GBIF occurrence-download DOI, EDS Book editorial acceptance or research adoption.
-
-## Historical GBIF downloads are not a DOI for this selection
-
-Two legitimate GBIF occurrence downloads created for earlier **KoreAves** source work on 13 September 2026 should not be confused with the first-page teaching sample:
-
-- [10.15468/dl.sp8k2g](https://doi.org/10.15468/dl.sp8k2g): 2,298,104 records; an all-years, all-licences South Korea bird/PRESENT selection using Catalogue of Life Aves. It does not have this notebook's `year=2024`, `license=CC0_1_0` or `basisOfRecord=HUMAN_OBSERVATION` filters.
-- [10.15468/dl.u7tcq5](https://doi.org/10.15468/dl.u7tcq5): 3,359 records from one NSMK source dataset. It is likewise not this notebook's first-page selection.
-
-These are **real download DOIs but are not the DOI for the 26 October 2026 illustrative snapshot**. The original GBIF search reported 5,519 matching records and this notebook retained only its mutable first 100 rows (50 accepted after screening). Creating a new DOI for the *complete* filtered download would identify that full versioned selection, **not retrospectively freeze the old first page**. A citable revision must rebuild the teaching aggregate from the actual DOI-versioned download, document the included records and publisher credit, and repeat figure/runtime checks. No such revision or matching download DOI is claimed here. See [GBIF download and citation requirements](https://www.gbif.org/citation-guidelines).
-
-### Preparing a reproducible GBIF download (no send)
-
-`gbif_download_request.py` generates an **offline request body** for a **new full-result** `DWCA` occurrence download with the original teaching sample's country, taxon, 2024, human-observation, CC0 and geospatial filters. It explicitly pins the historical **GBIF Backbone** taxonomy (`d7dddbf4-2cf0-4f39-9b2a-bb099caae36c`), because the original `taxonKey=212` used that scheme and a different checklist could change the result.
+From the repository root:
 
 ```sh
-python gbif_download_request.py --email your-registered-gbif-email@example.org --output gbif-query-local.json
 python -m unittest discover -p 'test_*.py'
+python research/doi_nsmk_2024/test_doi_nsmk_notebook_local.py
+python research/doi_nsmk_2024/verify_canonical_notebook_local.py
+# Requires an independently obtained private copy of the pinned GBIF ZIP:
+python research/doi_nsmk_2024/verify_private_archive_taxonomy.py PATH_TO_GBIF_ZIP
 ```
 
-**No request is sent, no account credentials are read, and no DOI is created by this script.** Its output is a prospective download request requiring a separately authorized GBIF account holder to submit; the entire download will differ from the old first-100-row sample. Once GBIF returns an actual download key and DOI, rebuild the aggregate from that versioned archive, recheck publisher/record rights and counts, and rerun notebook/runtime tests. Do not copy the old first-page figure or attach either historical KoreAves DOI as the new source. See [GBIF API download instructions](https://techdocs.gbif.org/en/data-use/api-downloads).
+The third command executes the canonical root `notebook.ipynb` in a temporary directory, checks all four code cells and the generated SVG, and leaves the checked-in files unchanged. On 10 December 2026, it passed on Windows CPython 3.13.1 and separately on the official SHA-256-verified CPython 3.11.9 embeddable runtime. Both produced the same aggregate SVG (SHA-256: `87182b0cc325eea61ae3d6f8f91281c54dc37d2beb43ca58ef3d5e7634123ff5`). A separate negative test confirmed that the spatial check rejects inconsistent 10 km and 50 km grid counts even when the overall record total stays at 3,207. Those checks established local execution only. On 11 December 2026, the exact author preparation commit [`7a7f260`](https://github.com/saramjh/bird-records-not-absence-notebook/commit/7a7f260325866750f8fc1be8dad1c688fc54d573) subsequently reached `built`, `launching` and `ready` on [mybinder.org](https://mybinder.org/v2/gh/saramjh/bird-records-not-absence-notebook/7a7f260325866750f8fc1be8dad1c688fc54d573?labpath=notebook.ipynb). All four notebook code cells completed in its live Jupyter session. The generated SVG was retrieved (30,963 bytes; Linux LF SHA-256 `7149a34ddb69288e29bed019b76ee65088fd5e220eb6ea2c408ae9d2675de552`). A fresh Windows run of the same source and pinned derived aggregate matched that SVG byte-for-byte after normalising CRLF to LF. The original Windows CRLF SVG is 31,227 bytes (SHA-256 `87182b0cc325eea61ae3d6f8f91281c54dc37d2beb43ca58ef3d5e7634123ff5`).
 
-## Frozen safe teaching snapshot
+This verifies **Binder execution and logical SVG reproducibility at the pinned test commit**. It does not establish biological absence, independent scientific validation, editor approval or a successful EDS Book production build. The [tested Binder commit](https://mybinder.org/v2/gh/saramjh/bird-records-not-absence-notebook/7a7f260325866750f8fc1be8dad1c688fc54d573?labpath=notebook.ipynb) remains a reproducibility entry point, although future provider availability is not guaranteed.
 
-The file data/first-page-grids-20261026.json retains only counts per 10 km projected grid cell, screening exclusions, publisher datasets/DOIs, and the original query/retrieval time. It includes no individual observation IDs, species identities, observers, dates or precise point coordinates. Its 50 km cells are calculated from the same 10 km counts using a shared projected origin.
+The inherited EDS Book Python template workflow under `.github/workflows` remains unchanged and is reserved for the Editor-in-Chief. Do not infer editorial approval from passing author tests.
 
-This is a non-random, source-biased, derived teaching aggregate; it is not a GBIF occurrence-download DOI or a biological range/absence result. Set LIVE_GBIF = True only if an opt-in current API example is specifically needed; current records and publisher credits require re-review. The default offline path allows a notebook runtime to be tested without relying on GBIF API uptime.
+## What students can conclude
 
-Run python -m unittest discover -p test_*.py for screening and snapshot integrity checks. Independent local full-notebook runs require the Python dependencies in the template environment. The live Binder run below verified the offline teaching path on 27 October; a separately versioned GBIF occurrence-download DOI, geographic source-selection review and publication-build QA remain open.
+The same qualifying public records occupy different numbers of cells when the analyst changes grid size. Blank space means **no qualifying records are drawn in those cells** under this specified input and procedure. It does **not** demonstrate no birds were present, a surveyed zero, habitat unsuitability or a population trend.
 
-## Verified Binder runtime (27 October 2026)
+This exercise uses a South Korean dataset, but the interpretation issue is general; applying it elsewhere requires independent source, coverage and licence review. KoreAves is the author's separate evidence atlas and is an optional context example, **not** the occurrence-data publisher or evidence of EDS Book endorsement.
 
-Binder executed all four code cells from [commit 3ae6a75](https://github.com/saramjh/bird-records-not-absence-notebook/commit/3ae6a7594b1544d71bf38add6100983722b8d749) successfully in one authenticated run, observed 02:35–02:37 UTC. Each cell returned `ok`, including the final Matplotlib figure. The actual PNG was inspected after the colorbar-overlap and dark-cell label-contrast fixes. The offline aggregate still contains 50 screened records, with 12 occupied 10 km cells and 8 occupied 50 km cells. The kernel was deleted after verification.
+## Authorship and source permissions
 
-This verifies the default offline teaching path and corrected figure rendering. It is not a DOI-backed GBIF data reproduction, publication-build validation, peer review, editorial acceptance or research adoption. The earlier CI receipts above remain separate from this Binder runtime check.
+This notebook and tests were prepared under author direction with ChatGPT assistance for research, code and writing review. Source numbers and rights claims refer to primary GBIF metadata and the hash-checked archive. The original dataset source/licence, full selection predicates, taxonomic interpretation and publication-level reproducibility remain subject to author and EDS Book editorial review.
+
+No third-party photographs, sounds, sensitive locality records, source-authentication credentials or observer-level information are included. Public source attribution alone is not a general licence to republish source attachments.

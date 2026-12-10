@@ -1,5 +1,7 @@
 channels:
   - conda-forge
+
 dependencies:
-  - python=3.10
-  - numpy
+  - python=3.11
+  - ipykernel
+  - ipython
