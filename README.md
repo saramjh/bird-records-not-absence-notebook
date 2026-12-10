@@ -27,7 +27,7 @@ python research/doi_nsmk_2024/test_doi_nsmk_notebook_local.py
 python research/doi_nsmk_2024/verify_canonical_notebook_local.py
 ```
 
-The third command executes the canonical root `notebook.ipynb` in a temporary directory, checks all four code cells and the generated SVG, and leaves the checked-in files unchanged. It passed on Windows Python 3.13.1 on 10 December 2026; it does not establish that the Python 3.11 Binder image builds or that the notebook is ready for editorial review.
+The third command executes the canonical root `notebook.ipynb` in a temporary directory, checks all four code cells and the generated SVG, and leaves the checked-in files unchanged. On 10 December 2026, it passed on Windows CPython 3.13.1 and separately on the official SHA-256-verified CPython 3.11.9 embeddable runtime. Both produced the same aggregate SVG (SHA-256: `87182b0cc325eea61ae3d6f8f91281c54dc37d2beb43ca58ef3d5e7634123ff5`). A separate negative test confirmed that the spatial check rejects inconsistent 10 km and 50 km grid counts even when the overall record total stays at 3,207. These local checks do not establish that Binder's Conda image builds, that the notebook runs on Binder, or that EDS Book editorial review has taken place.
 
 Run all code cells in `notebook.ipynb` on Binder and inspect the generated aggregate grid image before requesting Editor-in-Chief review. Offline tests **do not** establish that the latest branch was run on Binder or that the EDS Book publication build passed.
 
