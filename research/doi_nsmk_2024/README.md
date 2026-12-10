@@ -1,6 +1,6 @@
-# Fixed-DOI bird-record grid example (author review candidate)
+# Fixed-DOI bird-record grid example (research prototype and author preparation)
 
-This folder is a **separate research candidate** for the Environmental Data Science Book proposal [#14](https://github.com/eds-book/notebooks-ideas/issues/14). The canonical `notebook.ipynb` at the repository root has not been replaced. This example is not yet the EDS Book submission, a peer-reviewed result, or a Binder-tested branch.
+This folder retains the earlier research prototype for Environmental Data Science Book [idea #14](https://github.com/eds-book/notebooks-ideas/issues/14). The repository-root [`notebook.ipynb`](../../notebook.ipynb) now uses the same fixed-DOI 2024 cohort as the **canonical author-side preparation draft**. The existing [preparation PR #1](https://github.com/saramjh/bird-records-not-absence-notebook/pull/1) is still open as a Draft. This is not an accepted, peer-reviewed or published EDS Book notebook, and current-head Binder readiness has not been established.
 
 ## Where the numbers come from
 
@@ -12,12 +12,13 @@ The 10 km and 50 km cells are choices made for this exercise. They **do not esta
 
 ## Files and checks
 
-`doi_nsmk_unknown_precision_prototype.ipynb` contains the four-code-cell learning activity. `verified_unknown_precision_grid_candidate.json` contains derived grid counts and source metadata. The SVG is the aggregate visual output; `test_doi_nsmk_notebook_local.py` executes all four cells and validates the image and source SHA values without accessing the network.
+`doi_nsmk_unknown_precision_prototype.ipynb` is the earlier four-code-cell research version. `verified_unknown_precision_grid_candidate.json` holds the shared derived grid counts and source metadata. `test_doi_nsmk_notebook_local.py` checks this folder's prototype. The root [`notebook.ipynb`](../../notebook.ipynb) is the current canonical preparation draft; `verify_canonical_notebook_local.py` runs its four code cells in a temporary directory and checks the resulting aggregate-only SVG. Neither local script requires a network connection.
 
 From the repository root, run:
 
 ```sh
 python research/doi_nsmk_2024/test_doi_nsmk_notebook_local.py
+python research/doi_nsmk_2024/verify_canonical_notebook_local.py
 python -m unittest discover -p 'test_*.py'
 ```
 
@@ -25,6 +26,6 @@ A separate Windows isolated environment has executed the four cells in a real Ju
 
 ## Editorial status
 
-This is an optional author-side candidate for a future revision. The editor has invited an initial working draft for reproducibility review, but no review acceptance is implied. Integration into the canonical root notebook requires a deliberate decision on the exercise's scope, source attribution, the missing reported coordinate-uncertainty field, and the final published environment. Do not switch the first-page screening results to this cohort without rewriting the interpretation and tests.
+This folder is retained for research provenance and comparison with the canonical root draft. The earlier editor invitation to prepare a working draft does not mean that Editor-in-Chief review has begun or that the notebook has been accepted. Before requesting review, check source attribution, the unreported coordinate uncertainty, the educational interpretation and actual Binder environment readiness. The repository's older non-random first-page example remains a separate dataset and should not be combined with this fixed DOI cohort.
 
 Generative AI assisted in creating the checks, example and explanatory text under author direction. Dataset identity, rights and numerical claims were checked against the primary GBIF source. The author remains responsible for the final scientific and editorial review.
