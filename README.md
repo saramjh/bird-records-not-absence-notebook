@@ -1,5 +1,7 @@
 # When a bird map looks empty
 
+> **Current preparation (13 December 2026):** The maintained, DOI-backed teaching notebook is on the [preparation branch](https://github.com/saramjh/bird-records-not-absence-notebook/tree/preparation). It uses the GBIF occurrence download [10.15468/dl.u7tcq5](https://doi.org/10.15468/dl.u7tcq5), contributing dataset [10.15468/ya2fjz](https://doi.org/10.15468/ya2fjz), and a checked-in aggregate-only input for its four-code-cell exercise. The live first-page GBIF API is **not** used in this version. The main-branch README below records the earlier October prototype; its first-page API and run instructions are historical. Follow the [preparation README](https://github.com/saramjh/bird-records-not-absence-notebook/blob/preparation/README.md) for the current method and source limits. [Author PR #1](https://github.com/saramjh/bird-records-not-absence-notebook/pull/1) remains open. No EDS Book editorial acceptance or publication is claimed.
+
 A preparation-stage Python notebook for Environmental Data Science Book idea [#14](https://github.com/eds-book/notebooks-ideas/issues/14), created from the [official Python template](https://github.com/eds-book/template_python).
 
 **Author:** Jihun Oh. The question arose while developing [KoreAves](https://koreaves.com); KoreAves is a disclosed optional case study, NOT this notebook's original data provider. No EDS Book peer review or publication is claimed.
